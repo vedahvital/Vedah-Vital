@@ -2,7 +2,6 @@ import React from 'react';
 
 export const TrustBar: React.FC = () => {
   const items = [
-    "FSSAI Certified",
     "cGMP Manufactured",
     "Standardized 5% Withanolides",
     "Root-Only Extract",

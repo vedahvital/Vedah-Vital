@@ -541,7 +541,7 @@ export const Hero: React.FC = () => {
                 cGMP
               </span>
               <span className="opacity-40">•</span>
-              <span>Non-GMO</span>
+              <span>KSM-66</span>
             </div>
           </motion.div>
 
