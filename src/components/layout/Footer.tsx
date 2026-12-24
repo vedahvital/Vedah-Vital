@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
             <Link to="/" className="hover:text-white transition-colors py-1.5">Home</Link>
             <Link to="/about" className="hover:text-white transition-colors py-1.5">Our Story</Link>
             <Link to="/contact" className="hover:text-white transition-colors py-1.5">Contact Us</Link>
-            <Link to="/verify" className="hover:text-white transition-colors font-bold py-1.5">Verify Your Product</Link>
+            <Link to="/verify" className="hover:text-white transition-colors py-1.5">Verify Your Product</Link>
           </nav>
         </div>
 

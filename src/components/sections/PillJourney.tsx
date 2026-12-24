@@ -91,9 +91,9 @@ const DynamicHumanInfographic: React.FC<{ activeStage: number }> = ({ activeStag
           {/* Static gastric cavity glow indicator rendered inline for high performance */}
           <motion.ellipse
             cx="68"
-            cy="98"
-            rx="13"
-            ry="10"
+            cy="128"
+            rx="12"
+            ry="9"
             className="transition-all duration-800"
             style={{
               fill: activeStage === 0 ? '#8FB3FF' : '#F4AAA3',
@@ -553,7 +553,7 @@ export const PillJourney: React.FC = () => {
           {/* LEFT — stage selector */}
           <div
             id="stage-selectors-container"
-            className="lg:col-span-4 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible scrollbar-none snap-x snap-mandatory pb-3 lg:pb-0 px-2 lg:px-0 relative lg:static"
+            className="lg:col-span-4 grid grid-cols-2 lg:flex lg:flex-col gap-2 pb-1 lg:pb-0 relative lg:static"
           >
             {stages.map((s, i) => (
               <button
@@ -563,15 +563,15 @@ export const PillJourney: React.FC = () => {
                   setActiveStage(i);
                   setIsAutoplay(false);
                 }}
-                className={`flex-shrink-0 snap-center w-[200px] lg:w-full text-left p-4 rounded-2xl border transition-all duration-400 cursor-pointer focus:outline-none ${
+                className={`w-full min-w-0 overflow-hidden text-left p-3 sm:p-4 rounded-2xl border transition-all duration-400 cursor-pointer focus:outline-none ${
                   activeStage === i
                     ? 'border-[rgba(255,255,255,0.15)] bg-white/8'
                     : 'border-transparent bg-white/3 hover:bg-white/5 hover:border-white/8'
                 }`}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-[9px] font-bold font-sans transition-all duration-400"
-                    style={{ background: activeStage === i ? s.color : 'rgba(255,255,255,0.08)', color: 'white' }}>
+                    style={{ background: activeStage === i ? s.color : 'rgba(255,255,255,0.08)', color: activeStage === i && s.color.toUpperCase() === '#FFE296' ? '#0A192F' : 'white' }}>
                     {s.id}
                   </div>
                   <div className="flex flex-col gap-0.5">

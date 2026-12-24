@@ -55,14 +55,33 @@ export const PurityStandards: React.FC = () => {
           <rect x="38" y="55" width="10" height="22" rx="2" stroke="currentColor" strokeWidth="1" fill="none" opacity="0.5" />
           {/* Bubbling fluid inside window */}
           <motion.rect
-            x="39"
-            y="65"
-            width="8"
-            height="11"
-            rx="1"
+            x={39}
+            y={72}
+            width={8}
+            height={4}
+            rx={1}
             fill="url(#liquidGradGmp)"
+            initial={{ height: 4, y: 72 }}
             animate={{ height: [4, 11, 4], y: [72, 65, 72] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.circle
+            cx={42}
+            cy={73}
+            r={0.9}
+            fill="#FFFFFF"
+            initial={{ cy: 73, opacity: 0 }}
+            animate={{ cy: [73, 58], opacity: [0, 0.85, 0] }}
+            transition={{ duration: 2.1, repeat: Infinity, ease: "easeOut" }}
+          />
+          <motion.circle
+            cx={44.5}
+            cy={74}
+            r={0.7}
+            fill="#FFE296"
+            initial={{ cy: 74, opacity: 0 }}
+            animate={{ cy: [74, 60], opacity: [0, 0.9, 0] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut", delay: 0.8 }}
           />
 
           {/* Reactor Top Inlet & Vent */}
@@ -74,10 +93,11 @@ export const PurityStandards: React.FC = () => {
           
           {/* Flow pulse along pipe */}
           <motion.circle
-            cx="43"
-            cy="38"
-            r="1.8"
+            cx={43}
+            cy={38}
+            r={1.8}
             fill="#FFE296"
+            initial={{ cx: 43, cy: 38 }}
             animate={{
               cx: [43, 75, 75],
               cy: [38, 38, 45]

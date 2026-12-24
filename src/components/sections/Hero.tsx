@@ -68,33 +68,33 @@ export const Hero: React.FC = () => {
             <div className="absolute w-[80%] h-[80%] rounded-full bg-gradient-to-tr from-[var(--color-navy)]/25 to-white/30 filter blur-2xl opacity-80 z-0" />
 
             {/* Info badge 1 (Claymorphic) - Top Left */}
-            <div className="absolute top-[12%] left-2 sm:left-[-4%] md:left-[-8%] z-20 clay-card-navy py-2 px-3 sm:py-3 sm:px-4.5 flex flex-col items-start gap-0.5 pointer-events-none select-none">
+            <div className="absolute top-[8%] sm:top-[12%] left-1 sm:left-[-4%] md:left-[-10%] z-20 clay-card-navy py-1.5 px-2.5 sm:py-3 sm:px-4.5 flex flex-col items-start gap-0.5 pointer-events-none select-none">
               <span className="text-[7px] sm:text-[8px] font-sans font-bold tracking-[0.15em] text-[var(--color-navy)] uppercase leading-none">FORMULA TYPE</span>
-              <span className="text-[10px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none">5% WITHANOLIDES</span>
+              <span className="text-[9px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none">5% WITHANOLIDES</span>
             </div>
 
             {/* Info badge 2 (Glassmorphic) - Bottom Right */}
-            <div className="absolute bottom-[18%] right-2 sm:right-[-4%] md:right-[-8%] z-20 glass-card-navy py-2 px-3 sm:py-3 sm:px-4.5 flex flex-col items-start gap-0.5 pointer-events-none select-none">
+            <div className="flex absolute bottom-[12%] sm:bottom-[18%] right-1 sm:right-[-4%] md:right-[-10%] z-20 glass-card-navy py-1.5 px-2.5 sm:py-3 sm:px-4.5 flex-col items-start gap-0.5 pointer-events-none select-none">
               <span className="text-[7px] sm:text-[8px] font-sans font-bold tracking-[0.15em] text-[var(--color-navy)] uppercase leading-none font-semibold">PURITY GUARANTEE</span>
-              <span className="text-[10px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none font-bold">99.8% BIO-ACTIVE</span>
+              <span className="text-[9px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none font-bold">99.8% BIO-ACTIVE</span>
             </div>
 
             {/* Info badge 3 (Claymorphic) - Top Right: KSM-66 Licensed */}
-            <div className="absolute top-[12%] right-2 sm:right-[-4%] md:right-[-8%] z-20 clay-card-navy py-2 px-3 sm:py-3 sm:px-4.5 flex flex-col items-end gap-0.5 pointer-events-none select-none">
+            <div className="absolute top-[8%] sm:top-[12%] right-1 sm:right-[-4%] md:right-[-10%] z-20 clay-card-navy py-1.5 px-2.5 sm:py-3 sm:px-4.5 flex flex-col items-end gap-0.5 pointer-events-none select-none">
               <span className="text-[7px] sm:text-[8px] font-sans font-bold tracking-[0.15em] text-[var(--color-navy)] uppercase leading-none">EXTRACT GRADE</span>
-              <span className="text-[10px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none">KSM-66® LICENSED</span>
+              <span className="text-[9px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none">KSM-66® LICENSED</span>
             </div>
 
             {/* Info badge 4 (Glassmorphic) - Bottom Left: Clinically Studied */}
-            <div className="absolute bottom-[18%] left-2 sm:left-[-4%] md:left-[-8%] z-20 glass-card-navy py-2 px-3 sm:py-3 sm:px-4.5 flex flex-col items-start gap-0.5 pointer-events-none select-none">
+            <div className="flex absolute bottom-[12%] sm:bottom-[18%] left-1 sm:left-[-4%] md:left-[-10%] z-20 glass-card-navy py-1.5 px-2.5 sm:py-3 sm:px-4.5 flex-col items-start gap-0.5 pointer-events-none select-none">
               <span className="text-[7px] sm:text-[8px] font-sans font-bold tracking-[0.15em] text-[var(--color-navy)] uppercase leading-none font-semibold">EVIDENCE BASED</span>
-              <span className="text-[10px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none font-bold">CLINICALLY STUDIED</span>
+              <span className="text-[9px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none font-bold">CLINICALLY STUDIED</span>
             </div>
 
             {/* Info badge 5 (Claymorphic) - Middle Left: Root Only Extract */}
-            <div className="absolute left-2 sm:left-[-4%] md:left-[-8%] top-1/2 -translate-y-1/2 -mt-10 z-20 clay-card-navy py-2 px-3 sm:py-3 sm:px-4.5 flex flex-col items-start gap-0.5 pointer-events-none select-none">
+            <div className="flex absolute left-1 sm:left-[-6%] md:left-[-14%] top-1/2 -translate-y-1/2 -mt-12 sm:-mt-14 z-20 clay-card-navy py-1.5 px-2.5 sm:py-3 sm:px-4.5 flex-col items-start gap-0.5 pointer-events-none select-none">
               <span className="text-[7px] sm:text-[8px] font-sans font-bold tracking-[0.15em] text-[var(--color-navy)] uppercase leading-none">SOURCE</span>
-              <span className="text-[10px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none">ROOT ONLY EXTRACT</span>
+              <span className="text-[9px] sm:text-[11px] font-sans font-bold text-[var(--color-heading)] uppercase leading-none">ROOT ONLY EXTRACT</span>
             </div>
 
             {/* Isolated product bottle image */}
@@ -503,7 +503,7 @@ export const Hero: React.FC = () => {
               zero compromise
             </h2>
             <span className="font-sans font-bold text-[10px] tracking-[0.18em] text-[var(--color-heading)] opacity-80 uppercase mt-2">
-              standardized root extract • 5% active withanolides
+              standardized root extract • minimum 5% active withanolides
             </span>
           </motion.div>
 
@@ -548,7 +548,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* RIGHT COLUMN: Interactive Product Carousel */}
-        <div className="group order-1 lg:order-2 lg:col-span-6 flex justify-center lg:justify-end items-center relative py-8 lg:py-0 z-10">
+        <div className="group order-1 lg:order-2 lg:col-span-6 flex justify-center lg:justify-end items-center relative py-6 lg:py-0 z-10">
           <div className="relative w-full max-w-[460px] md:max-w-[500px] h-[390px] min-[380px]:h-[420px] md:h-[580px] lg:h-[600px] flex items-center justify-center overflow-visible">
             
             {/* Carousel Container (Static on hover, swipeable on touch/drag) */}

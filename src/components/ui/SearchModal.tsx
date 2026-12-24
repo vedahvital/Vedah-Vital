@@ -60,7 +60,7 @@ export const SEARCH_ITEMS: SearchItem[] = [
   {
     id: 'science-withaferin',
     title: 'Withaferin A Difference & Root Purity',
-    description: 'Why root-only extraction keeps cytotoxic Withaferin A ≤ 0.1% for human safety versus toxic leaf-based powders.',
+    description: 'Why root-only extraction keeps cytotoxic Withaferin A ≤ 0.25% for human safety versus toxic leaf-based powders.',
     category: 'Science',
     path: '/#comparison',
     icon: <FileText className="w-4 h-4 text-purple-600" />,
@@ -543,7 +543,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                           {item.icon}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-sans text-xs font-bold text-[var(--color-heading)] truncate group-hover:text-[var(--color-navy)] transition-colors">
+                          <p className="font-sans text-xs font-bold text-[var(--color-heading)] leading-snug group-hover:text-[var(--color-navy)] transition-colors">
                             {item.title}
                           </p>
                           <p className="font-sans text-[11px] text-gray-400 truncate">

@@ -160,10 +160,11 @@ export const IngredientInfographic: React.FC = () => {
                   <stop offset="0%" stopColor="#E2EEF9" stopOpacity="0.8" />
                   <stop offset="100%" stopColor="#A3C2F0" stopOpacity="0.4" />
                 </linearGradient>
-                <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="rgba(27, 54, 93, 0.35)" />
-                  <stop offset="100%" stopColor="rgba(10, 25, 47, 0.85)" />
-                </linearGradient>
+                <radialGradient id="soilGrad" cx="50%" cy="20%" r="65%">
+                  <stop offset="0%" stopColor="rgba(27, 54, 93, 0.42)" />
+                  <stop offset="65%" stopColor="rgba(10, 25, 47, 0.35)" />
+                  <stop offset="100%" stopColor="rgba(10, 25, 47, 0)" />
+                </radialGradient>
                 <linearGradient id="flaskGlow" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#8FB3FF" stopOpacity="0.4" />
                   <stop offset="50%" stopColor="#FFE296" stopOpacity="0.1" />
@@ -175,8 +176,8 @@ export const IngredientInfographic: React.FC = () => {
                 </radialGradient>
               </defs>
 
-              {/* Ground & Soil profile */}
-              <path d="M 10 80 Q 100 76 190 80 L 190 155 L 10 155 Z" fill="url(#soilGrad)" />
+              {/* Soft blended Ground & Soil profile */}
+              <path d="M 10 80 Q 100 74 190 80 L 190 140 Q 100 162 10 140 Z" fill="url(#soilGrad)" />
               
               {/* Soil details */}
               <path d="M 20 95 Q 80 92 120 98" stroke="rgba(255,255,255,0.06)" strokeWidth="1" fill="none" />
@@ -505,36 +506,39 @@ export const IngredientInfographic: React.FC = () => {
                 </linearGradient>
               </defs>
 
+              {/* Subtle dashed bond bridge */}
+              <line x1="68" y1="26" x2="92" y2="26" stroke="rgba(255,226,150,0.45)" strokeWidth="1.2" strokeDasharray="2 2" />
+
               {/* Left Cap (Navy) - represents Ashwagandha */}
               <motion.g
-                animate={{ x: [-2, 2, -2] }}
+                animate={{ x: [-2, 1.5, -2] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <rect x="25" y="12" width="28" height="20" rx="10" fill="url(#capsuleNavy)" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" />
-                <text x="31" y="24" fill="rgba(255,255,255,0.6)" fontSize="6" fontFamily="sans-serif" fontWeight="bold">KSM</text>
+                <rect x="30" y="15" width="40" height="22" rx="11" fill="url(#capsuleNavy)" stroke="rgba(255,255,255,0.45)" strokeWidth="1.4" />
+                <text x="50" y="28.5" textAnchor="middle" fill="rgba(255,255,255,0.88)" fontSize="6.5" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.5">KSM-66</text>
               </motion.g>
 
               {/* Right Cap (Clear Gold) - represents Piperine absorption catalyst */}
               <motion.g
-                animate={{ x: [2, -2, 2] }}
+                animate={{ x: [2, -1.5, 2] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <rect x="55" y="12" width="28" height="20" rx="10" fill="url(#capsuleGold)" stroke="#FFE296" strokeWidth="1.5" />
+                <rect x="90" y="15" width="40" height="22" rx="11" fill="url(#capsuleGold)" stroke="#FFE296" strokeWidth="1.4" />
                 
                 {/* Small floating molecular particles inside clear capsule */}
-                <motion.circle cx="62" cy="18" r="1.5" fill="#FFE296" animate={{ y: [0, 4, 0], x: [0, 1, 0] }} transition={{ duration: 2, repeat: Infinity }} />
-                <motion.circle cx="72" cy="22" r="1.2" fill="#8FB3FF" animate={{ y: [0, -3, 0], x: [0, -1, 0] }} transition={{ duration: 2.2, repeat: Infinity, delay: 0.3 }} />
-                <motion.circle cx="68" cy="26" r="1.5" fill="#FFF" animate={{ y: [0, -4, 0] }} transition={{ duration: 1.8, repeat: Infinity, delay: 0.6 }} />
-                <text x="64" y="24" fill="#FFE296" fontSize="5" fontFamily="sans-serif" fontWeight="bold">95%</text>
+                <motion.circle cx={99} cy={21} r={1.3} fill="#FFE296" animate={{ y: [0, 3, 0] }} transition={{ duration: 2, repeat: Infinity }} />
+                <motion.circle cx={121} cy={28} r={1.1} fill="#8FB3FF" animate={{ y: [0, -3, 0] }} transition={{ duration: 2.2, repeat: Infinity, delay: 0.3 }} />
+                <text x="110" y="28.5" textAnchor="middle" fill="#FFF7D6" fontSize="6.5" fontFamily="sans-serif" fontWeight="bold" letterSpacing="0.5">95%</text>
               </motion.g>
 
-              {/* Center Synergy Sparkle */}
+              {/* Center Synergy Sparkle cleanly inside gap */}
               <motion.g
-                animate={{ scale: [0.8, 1.4, 0.8], opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
+                transform="translate(80, 26)"
+                animate={{ scale: [0.85, 1.3, 0.85], opacity: [0.65, 1, 0.65] }}
+                transition={{ duration: 1.6, repeat: Infinity }}
               >
-                <path d="M54,6 L54,22 M46,14 L62,14" stroke="#FFE296" strokeWidth="1.5" strokeLinecap="round" />
-                <circle cx="54" cy="14" r="3.5" fill="#FFF" className="blur-[0.5px]" opacity="0.8" />
+                <path d="M0,-7 L0,7 M-7,0 L7,0" stroke="#FFE296" strokeWidth="1.5" strokeLinecap="round" />
+                <circle cx={0} cy={0} r={2.6} fill="#FFF" opacity="0.95" />
               </motion.g>
             </svg>
 

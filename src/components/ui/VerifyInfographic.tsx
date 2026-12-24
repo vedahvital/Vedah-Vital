@@ -94,9 +94,12 @@ export const VerifyInfographic: React.FC = () => {
                            verificationStatus === 'passed' ? '0 0 8px rgba(255, 255, 255, 0.15)' : 'none'
               }}
               transition={{ duration: 0.3 }}
-              className="w-full max-w-[190px] p-2 rounded-full border bg-white/5 flex items-center justify-start gap-2 relative"
+              className="w-full max-w-[215px] px-3 py-2 rounded-full border bg-white/5 flex items-center justify-start gap-2 relative"
             >
-              <span className="text-[10px] text-white/40 shrink-0">🔍</span>
+              <svg viewBox="0 0 16 16" className="w-3 h-3 text-white/55 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <circle cx="7" cy="7" r="4.5" />
+                <line x1="10.5" y1="10.5" x2="14" y2="14" />
+              </svg>
               <span className="text-[10px] font-mono font-bold tracking-wide text-white leading-none whitespace-nowrap shrink-0">
                 {typedCode}
                 {verificationStatus === 'typing' && (

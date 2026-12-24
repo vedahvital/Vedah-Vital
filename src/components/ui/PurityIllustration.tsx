@@ -43,38 +43,91 @@ export const PurityIllustration: React.FC = () => {
         <svg viewBox="0 0 120 120" className="w-44 h-44 text-[var(--color-navy)]" fill="none">
           <defs>
             <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8FB3FF" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#1B365D" stopOpacity="0.8" />
+              <stop offset="0%" stopColor="#8FB3FF" stopOpacity="0.45" />
+              <stop offset="55%" stopColor="#3B6299" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#1B365D" stopOpacity="0.9" />
             </linearGradient>
             <linearGradient id="dropGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFE296" />
-              <stop offset="100%" stopColor="#F5B041" />
+              <stop offset="0%" stopColor="#FFF0B8" />
+              <stop offset="100%" stopColor="#E69F22" />
             </linearGradient>
+            <linearGradient id="glassShine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            </linearGradient>
+            <clipPath id="flaskClip">
+              <path d="M52,35 L52,15 L68,15 L68,35 L93,82 A10,10 0 0,1 84.5,98 L35.5,98 A10,10 0 0,1 27,82 Z" />
+            </clipPath>
           </defs>
 
-          {/* Liquid level inside flask */}
-          <motion.path
-            d="M33,85 C33,85 50,83 60,85 C70,87 87,85 87,85 A8,8 0 0,1 79,98 L41,98 A8,8 0 0,1 33,85 Z"
-            fill="url(#liquidGrad)"
-            animate={{
-              d: [
-                "M33,85 C33,85 50,83 60,85 C70,87 87,85 87,85 A8,8 0 0,1 79,98 L41,98 A8,8 0 0,1 33,85 Z",
-                "M33,85 C33,85 50,87 60,85 C70,83 87,85 87,85 A8,8 0 0,1 79,98 L41,98 A8,8 0 0,1 33,85 Z",
-                "M33,85 C33,85 50,83 60,85 C70,87 87,85 87,85 A8,8 0 0,1 79,98 L41,98 A8,8 0 0,1 33,85 Z"
-              ]
-            }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          {/* Liquid level inside flask (clipped neatly inside glass walls) */}
+          <g clipPath="url(#flaskClip)">
+            <motion.path
+              d="M25,84 C38,81 50,86 60,84 C70,82 82,86 95,84 L95,102 L25,102 Z"
+              initial={{
+                d: "M25,84 C38,81 50,86 60,84 C70,82 82,86 95,84 L95,102 L25,102 Z"
+              }}
+              fill="url(#liquidGrad)"
+              animate={{
+                d: [
+                  "M25,84 C38,81 50,86 60,84 C70,82 82,86 95,84 L95,102 L25,102 Z",
+                  "M25,84 C38,86 50,81 60,84 C70,86 82,81 95,84 L95,102 L25,102 Z",
+                  "M25,84 C38,81 50,86 60,84 C70,82 82,86 95,84 L95,102 L25,102 Z"
+                ]
+              }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            />
+            {/* Liquid meniscus rim highlight */}
+            <motion.path
+              d="M28,84 C38,81 50,86 60,84 C70,82 82,86 92,84"
+              initial={{ d: "M28,84 C38,81 50,86 60,84 C70,82 82,86 92,84" }}
+              stroke="#DCEAFF"
+              strokeWidth="1"
+              strokeOpacity="0.85"
+              fill="none"
+              animate={{
+                d: [
+                  "M28,84 C38,81 50,86 60,84 C70,82 82,86 92,84",
+                  "M28,84 C38,86 50,81 60,84 C70,86 82,81 92,84",
+                  "M28,84 C38,81 50,86 60,84 C70,82 82,86 92,84"
+                ]
+              }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </g>
+
+          {/* Glass specular reflection along left flask wall */}
+          <path
+            d="M54.5,38 L33,80"
+            stroke="url(#glassShine)"
+            strokeWidth="3"
+            strokeLinecap="round"
+            opacity="0.7"
           />
+
+          {/* Volumetric graduation ticks */}
+          <g stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity="0.35">
+            <line x1="74" y1="60" x2="79" y2="60" />
+            <line x1="77" y1="68" x2="83" y2="68" />
+            <line x1="81" y1="76" x2="87" y2="76" />
+            <line x1="84" y1="84" x2="90" y2="84" />
+          </g>
+
+          {/* Flared glass rim lip */}
+          <rect x="49" y="13" width="22" height="3.2" rx="1.6" stroke="currentColor" strokeWidth="1.8" fill="white" fillOpacity="0.6" className="opacity-75" />
 
           {/* Erlenmeyer Flask body outline */}
           <path
-            d="M52,35 L52,15 L68,15 L68,35 L93,82 A10,10 0 0,1 84.5,98 L35.5,98 A10,10 0 0,1 27,82 Z"
+            d="M52,35 L52,16 L68,16 L68,35 L93,82 A10,10 0 0,1 84.5,98 L35.5,98 A10,10 0 0,1 27,82 Z"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2.3"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="opacity-70"
+            className="opacity-75"
           />
+
+          {/* Subtle flask base shadow */}
+          <ellipse cx="60" cy="102" rx="28" ry="2.6" fill="#1B365D" opacity="0.1" />
 
           {/* Dropper Pipette */}
           <path
@@ -88,14 +141,15 @@ export const PurityIllustration: React.FC = () => {
 
           {/* Falling glowing drop */}
           <motion.circle
-            cx="60"
-            cy="27"
-            r="2.5"
+            cx={60}
+            cy={27}
+            r={2.5}
             fill="url(#dropGrad)"
+            initial={{ cy: 27, opacity: 0, scale: 1 }}
             animate={{
-              cy: [27, 85],
+              cy: [27, 84],
               opacity: [0, 1, 1, 0],
-              scale: [1, 1, 0.8, 0.4]
+              scale: [1, 1, 0.85, 0.45]
             }}
             transition={{
               duration: 2.2,
@@ -105,25 +159,47 @@ export const PurityIllustration: React.FC = () => {
             }}
           />
 
-          {/* Ripple rings in the flask liquid when drop hits */}
+          {/* Primary + secondary staggered ripple rings when drop hits */}
           <motion.ellipse
-            cx="60"
-            cy="85"
-            rx="5"
-            ry="1.5"
+            cx={60}
+            cy={84}
+            rx={1}
+            ry={0.5}
             stroke="#FFE296"
             strokeWidth="1.2"
             fill="none"
+            initial={{ rx: 1, ry: 0.5, opacity: 0 }}
             animate={{
-              rx: [0, 15],
-              ry: [0, 4],
-              opacity: [0, 0.8, 0]
+              rx: [1, 17],
+              ry: [0.5, 4.2],
+              opacity: [0, 0.9, 0]
             }}
             transition={{
               duration: 2.2,
               repeat: Infinity,
               ease: "easeOut",
               delay: 1.6
+            }}
+          />
+          <motion.ellipse
+            cx={60}
+            cy={84}
+            rx={1}
+            ry={0.5}
+            stroke="#8FB3FF"
+            strokeWidth="0.9"
+            fill="none"
+            initial={{ rx: 1, ry: 0.5, opacity: 0 }}
+            animate={{
+              rx: [1, 11],
+              ry: [0.5, 2.8],
+              opacity: [0, 0.65, 0]
+            }}
+            transition={{
+              duration: 2.2,
+              repeat: Infinity,
+              ease: "easeOut",
+              delay: 1.85
             }}
           />
 
@@ -189,7 +265,7 @@ export const PurityIllustration: React.FC = () => {
           <span className="text-[#2ECC71]">potency match: 100%</span>
         </div>
         <div className="w-full h-10 bg-white/50 border border-[rgba(10,25,47,0.1)] rounded-xl px-2 py-1 flex items-center justify-center relative overflow-hidden">
-          <svg viewBox="0 0 100 24" className="w-full h-full" fill="none">
+          <svg viewBox="0 0 100 24" className="w-full h-full" preserveAspectRatio="none" fill="none">
             <defs>
               <linearGradient id="hplcGrad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stopColor="#1B365D" />
@@ -200,25 +276,48 @@ export const PurityIllustration: React.FC = () => {
             </defs>
 
             {/* Background Grid Lines in Graph */}
-            <line x1="0" y1="6" x2="100" y2="6" stroke="rgba(10,25,47,0.04)" strokeWidth="0.5" />
-            <line x1="0" y1="12" x2="100" y2="12" stroke="rgba(10,25,47,0.04)" strokeWidth="0.5" />
-            <line x1="0" y1="18" x2="100" y2="18" stroke="rgba(10,25,47,0.04)" strokeWidth="0.5" />
+            <line x1="0" y1="6" x2="100" y2="6" stroke="rgba(10,25,47,0.06)" strokeWidth="0.5" />
+            <line x1="0" y1="12" x2="100" y2="12" stroke="rgba(10,25,47,0.06)" strokeWidth="0.5" />
+            <line x1="0" y1="18" x2="100" y2="18" stroke="rgba(10,25,47,0.06)" strokeWidth="0.5" />
+            {/* Retention time vertical tick markers */}
+            <g stroke="rgba(10,25,47,0.08)" strokeWidth="0.4">
+              <line x1="25" y1="18" x2="25" y2="21" />
+              <line x1="54" y1="18" x2="54" y2="21" />
+              <line x1="82" y1="18" x2="82" y2="21" />
+            </g>
 
-            {/* Spectroscopy Waves */}
-            <motion.path
-              d="M 0,18 Q 15,18 20,18 T 32,8 T 40,20 T 48,15 T 56,4 T 66,20 T 75,18 T 100,18"
-              stroke="url(#hplcGrad)"
-              strokeWidth="1.5"
+            {/* Subtle full-width baseline curve */}
+            <path
+              d="M 0,18 L 16,18 C 20,18 22,12 25,12 C 28,12 30,18 35,18 L 44,18 C 48,18 51,4 54,4 C 57,4 60,18 65,18 L 74,18 C 77,18 79,11 82,11 C 85,11 87,18 92,18 L 100,18"
+              stroke="rgba(27,54,93,0.18)"
+              strokeWidth="1.2"
               strokeLinecap="round"
-              strokeDasharray="200"
-              animate={{
-                strokeDashoffset: [200, 0]
-              }}
+            />
+
+            {/* Animated Spectroscopy Sweep */}
+            <motion.path
+              d="M 0,18 L 16,18 C 20,18 22,12 25,12 C 28,12 30,18 35,18 L 44,18 C 48,18 51,4 54,4 C 57,4 60,18 65,18 L 74,18 C 77,18 79,11 82,11 C 85,11 87,18 92,18 L 100,18"
+              stroke="url(#hplcGrad)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              initial={{ pathLength: 0.35, pathOffset: 0 }}
+              animate={{ pathOffset: [0, 1] }}
               transition={{
-                duration: 4.5,
+                duration: 3.5,
                 repeat: Infinity,
                 ease: "linear"
               }}
+            />
+
+            {/* Pulsing primary KSM-66 peak marker */}
+            <motion.circle
+              cx={54}
+              cy={4}
+              r={1.5}
+              fill="#E6B800"
+              initial={{ opacity: 0.6, scale: 1 }}
+              animate={{ opacity: [0.5, 1, 0.5], scale: [0.9, 1.4, 0.9] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
             />
           </svg>
         </div>

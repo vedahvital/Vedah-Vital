@@ -41,8 +41,8 @@ export const Navbar: React.FC = () => {
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-[rgba(10, 25, 47,0.15)] ${
           isScrolled
-            ? 'bg-white/80 backdrop-blur-md py-4 shadow-sm'
-            : 'bg-white/95 backdrop-blur-sm py-5'
+            ? 'bg-white/95 backdrop-blur-md py-4 shadow-sm'
+            : 'bg-white/98 backdrop-blur-sm py-5'
         }`}
       >
         <div className="max-w-[var(--max-width)] mx-auto px-6 md:px-12 flex items-center justify-between">

@@ -42,13 +42,16 @@ const BalanceInfographic: React.FC = () => {
         transition={{ duration: 2.5, repeat: Infinity, ease: "easeOut", delay: 1.25 }}
       />
       <g transform="translate(50, 50) rotate(45) translate(-50, -50)">
-        <ellipse cx="50" cy="50" rx="34" ry="12" stroke="rgba(255, 255, 255, 0.2)" strokeWidth="1" fill="none" />
+        <ellipse cx="50" cy="50" rx="34" ry="12" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="1" fill="none" />
         <motion.circle
-          r="3.5"
+          cx={84}
+          cy={50}
+          r={3.5}
           fill="white"
+          initial={{ cx: 84, cy: 50 }}
           animate={{
-            cx: [84, 50, 16, 50, 84],
-            cy: [50, 62, 50, 38, 50]
+            cx: [84, 74, 50, 26, 16, 26, 50, 74, 84],
+            cy: [50, 58.5, 62, 58.5, 50, 41.5, 38, 41.5, 50]
           }}
           transition={{
             duration: 4,
@@ -58,13 +61,16 @@ const BalanceInfographic: React.FC = () => {
         />
       </g>
       <g transform="translate(50, 50) rotate(-45) translate(-50, -50)">
-        <ellipse cx="50" cy="50" rx="34" ry="12" stroke="rgba(255, 255, 255, 0.2)" strokeWidth="1" fill="none" />
+        <ellipse cx="50" cy="50" rx="34" ry="12" stroke="rgba(255, 255, 255, 0.28)" strokeWidth="1" fill="none" />
         <motion.circle
-          r="3.5"
+          cx={16}
+          cy={50}
+          r={3.5}
           fill="white"
+          initial={{ cx: 16, cy: 50 }}
           animate={{
-            cx: [16, 50, 84, 50, 16],
-            cy: [50, 62, 50, 38, 50]
+            cx: [16, 26, 50, 74, 84, 74, 50, 26, 16],
+            cy: [50, 58.5, 62, 58.5, 50, 41.5, 38, 41.5, 50]
           }}
           transition={{
             duration: 4.5,
@@ -81,6 +87,7 @@ const BalanceInfographic: React.FC = () => {
 const PotencyInfographic: React.FC = () => {
   return (
     <svg className="w-full h-full text-white" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="43" stroke="rgba(255,255,255,0.12)" strokeWidth="0.7" strokeDasharray="2 3" fill="none" />
       <circle cx="50" cy="50" r="38" stroke="rgba(255,255,255,0.12)" strokeWidth="3" fill="none" />
       <motion.circle
         cx="50"
@@ -114,8 +121,11 @@ const PotencyInfographic: React.FC = () => {
       />
       <text x="50" y="53.5" textAnchor="middle" className="font-sans text-[9px] font-bold fill-white tracking-wider">5.0%</text>
       <motion.circle
-        r="3"
+        cx={50}
+        cy={15}
+        r={3}
         fill="white"
+        initial={{ cx: 50, cy: 15, opacity: 0 }}
         animate={{
           cx: [50, 50],
           cy: [15, 50],
@@ -129,8 +139,11 @@ const PotencyInfographic: React.FC = () => {
         }}
       />
       <motion.circle
-        r="3"
+        cx={20}
+        cy={68}
+        r={3}
         fill="white"
+        initial={{ cx: 20, cy: 68, opacity: 0 }}
         animate={{
           cx: [20, 50],
           cy: [68, 50],
@@ -144,8 +157,11 @@ const PotencyInfographic: React.FC = () => {
         }}
       />
       <motion.circle
-        r="3"
+        cx={80}
+        cy={68}
+        r={3}
         fill="white"
+        initial={{ cx: 80, cy: 68, opacity: 0 }}
         animate={{
           cx: [80, 50],
           cy: [68, 50],
@@ -166,65 +182,73 @@ const PotencyInfographic: React.FC = () => {
 const PurityInfographic: React.FC = () => {
   return (
     <svg className="w-full h-full text-white" viewBox="0 0 100 100" fill="none">
-      <rect x="40" y="15" width="20" height="28" rx="6" stroke="rgba(255,255,255,0.3)" strokeWidth="1" fill="none" />
-      <path d="M40,43 L48,58 L52,58 L60,43 Z" stroke="rgba(255,255,255,0.3)" strokeWidth="1" fill="none" />
-      <path d="M32,80 L36,86 L64,86 L68,80 Z" stroke="rgba(255,255,255,0.3)" strokeWidth="1" fill="none" />
-      <line x1="30" y1="86" x2="70" y2="86" stroke="rgba(255,255,255,0.3)" strokeWidth="1" />
+      {/* Subtle outer precision ring */}
+      <circle cx="50" cy="50" r="39" stroke="rgba(255,255,255,0.12)" strokeWidth="0.75" strokeDasharray="2 3" fill="none" />
+      {/* Upper chamber with liquid fill & rim */}
+      <rect x="38" y="15" width="24" height="3" rx="1.5" stroke="rgba(255,255,255,0.5)" strokeWidth="1" fill="rgba(255,255,255,0.1)" />
+      <rect x="40" y="18" width="20" height="26" rx="5" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" fill="rgba(255,255,255,0.06)" />
+      <rect x="41.5" y="29" width="17" height="13.5" rx="3" fill="rgba(143,179,255,0.22)" />
+      {/* Funnel cone */}
+      <path d="M40,43 L48,57 L52,57 L60,43 Z" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" fill="rgba(255,255,255,0.08)" strokeLinejoin="round" />
+      {/* Collector dish */}
+      <path d="M31,79 L35,86 L65,86 L69,79 Z" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" fill="rgba(255,255,255,0.08)" strokeLinejoin="round" />
+      <line x1="27" y1="86" x2="73" y2="86" stroke="rgba(255,255,255,0.5)" strokeWidth="1.2" strokeLinecap="round" />
       <motion.circle
-        cx="46"
-        cy="38"
-        r="1.5"
+        cx={46}
+        cy={39}
+        r={1.4}
         fill="white"
-        animate={{
-          y: [0, -16],
-          opacity: [0, 0.6, 0]
-        }}
+        initial={{ y: 0, opacity: 0 }}
+        animate={{ y: [0, -16], opacity: [0, 0.75, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut", delay: 0.2 }}
       />
       <motion.circle
-        cx="54"
-        cy="35"
-        r="1.5"
-        fill="white"
-        animate={{
-          y: [0, -14],
-          opacity: [0, 0.6, 0]
-        }}
+        cx={54}
+        cy={36}
+        r={1.3}
+        fill="#FFE296"
+        initial={{ y: 0, opacity: 0 }}
+        animate={{ y: [0, -14], opacity: [0, 0.8, 0] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut", delay: 0.8 }}
       />
       <motion.circle
-        cx="50"
-        r="3"
-        fill="white"
+        cx={50}
+        cy={59}
+        r={2.8}
+        fill="#FFE296"
+        initial={{ cy: 59, scale: 0.2, opacity: 0 }}
         animate={{
-          cy: [60, 60, 83],
-          scale: [0.1, 1.2, 0.8],
-          opacity: [0, 1, 1]
+          cy: [59, 60, 82],
+          scale: [0.2, 1.15, 0.75],
+          opacity: [0, 1, 0]
         }}
         transition={{
-          duration: 2.5,
+          duration: 2.4,
           repeat: Infinity,
-          times: [0, 0.5, 1],
+          times: [0, 0.35, 1],
           ease: "easeInOut"
         }}
       />
       <motion.ellipse
-        cx="50"
-        cy="83"
-        rx="3"
-        ry="1"
-        stroke="rgba(255,255,255,0.7)"
-        strokeWidth="0.75"
+        cx={50}
+        cy={82}
+        rx={2}
+        ry={0.8}
+        stroke="#FFE296"
+        strokeWidth="0.9"
         fill="none"
+        initial={{ rx: 2, ry: 0.8, opacity: 0 }}
         animate={{
-          scale: [0, 0, 4],
-          opacity: [0, 0.8, 0]
+          rx: [2, 13],
+          ry: [0.8, 3.2],
+          opacity: [0, 0.85, 0]
         }}
         transition={{
-          duration: 2.5,
+          duration: 2.4,
           repeat: Infinity,
-          times: [0, 0.5, 1],
-          ease: "easeOut"
+          times: [0, 0.55, 1],
+          ease: "easeOut",
+          delay: 0.8
         }}
       />
     </svg>
@@ -235,32 +259,59 @@ const PurityInfographic: React.FC = () => {
 const VitalityInfographic: React.FC = () => {
   return (
     <svg className="w-full h-full text-white" viewBox="0 0 100 100" fill="none">
-      <circle cx="50" cy="50" r="38" stroke="rgba(255,255,255,0.15)" strokeWidth="1" fill="none" />
+      <circle cx="50" cy="50" r="41" stroke="rgba(255,255,255,0.12)" strokeWidth="0.75" strokeDasharray="2 3" fill="none" />
+      <circle cx="50" cy="50" r="34" stroke="rgba(255,255,255,0.2)" strokeWidth="1" fill="rgba(255,255,255,0.03)" />
+      {/* Inner soft cellular glow */}
+      <motion.ellipse
+        cx={50}
+        cy={50}
+        rx={19}
+        ry={11}
+        fill="rgba(255,226,150,0.14)"
+        initial={{ scale: 0.95, opacity: 0.4 }}
+        animate={{ scale: [0.95, 1.15, 0.95], opacity: [0.35, 0.7, 0.35] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+      />
       <motion.path
-        d="M38,44 C34,48 34,52 38,56 C42,60 58,60 62,56 C66,52 66,48 62,44 C58,40 42,40 38,44 Z"
+        d="M34,42 C29,47 29,53 34,58 C39,63 61,63 66,58 C71,53 71,47 66,42 C61,37 39,37 34,42 Z"
         stroke="white"
-        strokeWidth="1.5"
-        fill="rgba(255,255,255,0.05)"
-        animate={{
-          scale: [1, 1.05, 1],
-        }}
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
+        strokeWidth="1.6"
+        fill="rgba(255,255,255,0.08)"
+        initial={{ scale: 1 }}
+        animate={{ scale: [1, 1.05, 1] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
       />
       <path
-        d="M40,50 Q43,45 46,50 T52,50 T58,50 T61,50"
-        stroke="rgba(255,255,255,0.7)"
-        strokeWidth="1"
+        d="M37,50 Q41,43 45,50 T53,50 T61,50 T64,50"
+        stroke="#FFE296"
+        strokeWidth="1.3"
+        strokeLinecap="round"
         fill="none"
       />
+      {/* Floating ATP energy spark */}
       <motion.circle
-        cx="50"
-        cy="50"
-        r="38"
-        stroke="rgba(255,255,255,0.4)"
+        cx={68}
+        cy={34}
+        r={2}
+        fill="#FFE296"
+        initial={{ opacity: 0.3, scale: 0.8 }}
+        animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.3, 0.8] }}
+        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.circle
+        cx={33}
+        cy={68}
+        r={1.6}
+        fill="#8FB3FF"
+        initial={{ opacity: 0.3, scale: 0.8 }}
+        animate={{ opacity: [0.3, 0.9, 0.3], scale: [0.8, 1.25, 0.8] }}
+        transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+      />
+      <motion.circle
+        cx={50}
+        cy={50}
+        r={34}
+        stroke="rgba(255,255,255,0.45)"
         strokeWidth="0.75"
         initial={{ scale: 1, opacity: 0.5 }}
         animate={{ scale: 1.3, opacity: 0 }}

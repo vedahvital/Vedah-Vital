@@ -11,7 +11,7 @@ export const StatsCounter: React.FC = () => {
   return (
     <section className="bg-white text-[var(--color-text)] py-14 md:py-18 relative overflow-clip border-b border-[rgba(10, 25, 47,0.15)]">
 
-      <div className="absolute left-[-5%] top-[10%] opacity-30 pointer-events-none select-none">
+      <div className="absolute left-4 top-[10%] opacity-25 pointer-events-none select-none overflow-hidden">
         <span className="text-watermark">vedah vital</span>
       </div>
 
@@ -57,14 +57,14 @@ const StatCount: React.FC<{ target: number; suffix: string }> = ({ target, suffi
       if (entry.isIntersecting && !animated.current) {
         animated.current = true;
         let n = 0;
-        const step = Math.ceil(target / 80);
+        const step = Math.max(1, Math.ceil(target / 30));
         const t = setInterval(() => {
           n += step;
           if (n >= target) { setCount(target); clearInterval(t); }
           else setCount(n);
-        }, 25);
+        }, 20);
       }
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05 });
     if (el) obs.observe(el);
     return () => { if (el) obs.unobserve(el); };
   }, [target]);

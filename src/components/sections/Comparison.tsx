@@ -67,14 +67,14 @@ export const Comparison: React.FC = () => {
           </p>
         </div>
 
-        {/* TOP SECTION: 2-Column Side-by-Side Comparison Grid */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-6 md:gap-8 items-stretch mb-8 sm:mb-12">
+        {/* TOP SECTION: 2-Column Side-by-Side Comparison Grid (stacked on mobile) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 items-stretch mb-8 sm:mb-12">
           
           {/* COLUMN 1: Vedah Vital (KSM-66) - Rich Navy/Gold spotlight Card */}
           <div className="flex col-span-1">
             <AnimatedSection 
               delay={0.1}
-              className="w-full rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-8 flex flex-col justify-between transition-all duration-400 group hover:-translate-y-1 hover:shadow-2xl border relative overflow-hidden"
+              className="w-full rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 flex flex-col justify-between transition-all duration-400 group hover:-translate-y-1 hover:shadow-2xl border relative overflow-hidden"
               style={{
                 background: 'linear-gradient(145deg, #1B365D 0%, #0A192F 100%)',
                 borderColor: 'rgba(255, 226, 150, 0.25)',
@@ -105,7 +105,7 @@ export const Comparison: React.FC = () => {
                   {[
                     {
                       title: "Lowest Cytotoxicity (Safe)",
-                      desc: "Withaferin A minimized (often ≤ 0.1%). Proven safe for human consumption via multiple safety studies."
+                      desc: "Withaferin A minimized (often ≤ 0.25%). Proven safe for human consumption via multiple safety studies."
                     },
                     {
                       title: "Standardized & Bioactive",
@@ -217,57 +217,62 @@ export const Comparison: React.FC = () => {
               </span>
               
               {/* Visual Glass Chart */}
-              <div className="w-full bg-white border border-[rgba(10,25,47,0.08)] rounded-2xl p-5 flex flex-col gap-4 relative shadow-sm">
+              <div className="w-full bg-white border border-[rgba(10,25,47,0.08)] rounded-2xl p-4 sm:p-5 flex flex-col gap-4 relative shadow-sm">
                 
-                {/* Grid Lines */}
-                <div className="absolute inset-x-5 top-[58px] border-t border-dashed border-gray-100" />
-                <div className="absolute inset-x-5 top-[92px] border-t border-dashed border-gray-100" />
-                <div className="absolute inset-x-5 top-[126px] border-t border-dashed border-gray-100" />
-
                 {/* Chart Title / Y-Axis Label */}
                 <div className="text-[9px] sm:text-[10px] md:text-[11px] font-sans font-bold tracking-widest text-gray-400 uppercase text-left">
                   Withaferin A Concentration (%)
                 </div>
                 
                 {/* Chart Core Grid */}
-                <div className="h-36 flex items-end justify-around gap-2 pt-2 border-b border-gray-200 relative">
+                <div className="pt-2 pb-1 relative">
                   
-                  {/* Grid Y-Axis Markers */}
-                  <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[9px] sm:text-[10px] md:text-[11px] font-sans text-gray-400 select-none">
-                    <span>3.0%</span>
-                    <span>2.0%</span>
-                    <span>1.0%</span>
-                    <span>0.0%</span>
-                  </div>
+                  {/* Bar Plot Area (Y-axis + Grid Lines + Bars) */}
+                  <div className="relative pl-8 sm:pl-10">
+                    {/* Grid Lines & Y-axis aligned to the exact plot height */}
+                    <div className="relative h-36 sm:h-40 border-b border-gray-200 flex items-end justify-around gap-3 sm:gap-6">
+                      {/* Grid Y-Axis Markers */}
+                      <div className="absolute -left-8 sm:-left-10 top-0 bottom-0 flex flex-col justify-between text-[9px] sm:text-[10px] md:text-[11px] font-sans text-gray-400 select-none leading-none">
+                        <span>3.0%</span>
+                        <span>2.0%</span>
+                        <span>1.0%</span>
+                        <span>0.0%</span>
+                      </div>
 
-                  {/* Bar 1: KSM-66 (<= 0.1%) */}
-                  <div className="flex flex-col items-center gap-1.5 z-10 w-[35%]">
-                    <span className="text-[10px] sm:text-[11px] md:text-[12px] font-sans font-bold text-emerald-600">≤ 0.1%</span>
-                    <div className="w-full h-28 flex items-end justify-center">
-                      <motion.div 
-                        initial={{ height: 0 }}
-                        whileInView={{ height: '3.3%' }} // 0.1% out of 3% max
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, ease: "easeOut" }}
-                        className="w-full bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-md shadow-[0_2px_8px_rgba(16,185,129,0.3)]"
-                      />
-                    </div>
-                    <span className="text-[10px] sm:text-[11px] md:text-[12px] font-sans font-bold text-[var(--color-heading)] tracking-wide uppercase mt-1">KSM-66</span>
-                  </div>
+                      <div className="pointer-events-none absolute inset-x-0 top-0 border-t border-dashed border-gray-100" />
+                      <div className="pointer-events-none absolute inset-x-0 top-1/3 border-t border-dashed border-gray-100" />
+                      <div className="pointer-events-none absolute inset-x-0 top-2/3 border-t border-dashed border-gray-100" />
 
-                  {/* Bar 2: Whole Body Powder (2.5%) */}
-                  <div className="flex flex-col items-center gap-1.5 z-10 w-[35%]">
-                    <span className="text-[10px] sm:text-[11px] md:text-[12px] font-sans font-bold text-red-600">2.5%</span>
-                    <div className="w-full h-28 flex items-end justify-center">
-                      <motion.div 
-                        initial={{ height: 0 }}
-                        whileInView={{ height: '83.3%' }} // 2.5% out of 3% max
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.2, ease: "easeOut" }}
-                        className="w-full bg-gradient-to-t from-red-600 to-red-400 rounded-t-md shadow-[0_2px_8px_rgba(239,68,68,0.3)]"
-                      />
+                      {/* Bar 1: KSM-66 (<= 0.25%) */}
+                      <div className="relative z-10 flex flex-col justify-end items-center gap-1.5 h-full w-[40%] sm:w-[35%]">
+                        <span className="text-[10px] sm:text-[11px] md:text-[12px] font-sans font-bold text-emerald-600 leading-none">≤ 0.25%</span>
+                        <motion.div 
+                          initial={{ height: 0 }}
+                          whileInView={{ height: '8.3%' }} // 0.25% out of 3% max
+                          viewport={{ once: true }}
+                          transition={{ duration: 1, ease: "easeOut" }}
+                          className="w-full bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-md shadow-[0_2px_8px_rgba(16,185,129,0.3)]"
+                        />
+                      </div>
+
+                      {/* Bar 2: Whole Body Powder (2.5%) */}
+                      <div className="relative z-10 flex flex-col justify-end items-center gap-1.5 h-full w-[40%] sm:w-[35%]">
+                        <span className="text-[10px] sm:text-[11px] md:text-[12px] font-sans font-bold text-red-600 leading-none">2.5%</span>
+                        <motion.div 
+                          initial={{ height: 0 }}
+                          whileInView={{ height: '83.3%' }} // 2.5% out of 3% max
+                          viewport={{ once: true }}
+                          transition={{ duration: 1.2, ease: "easeOut" }}
+                          className="w-full bg-gradient-to-t from-red-600 to-red-400 rounded-t-md shadow-[0_2px_8px_rgba(239,68,68,0.3)]"
+                        />
+                      </div>
                     </div>
-                    <span className="text-[10px] sm:text-[11px] md:text-[12px] font-sans font-bold text-red-500 tracking-wide uppercase mt-1">Whole Body</span>
+
+                    {/* X-Axis Labels */}
+                    <div className="flex items-start justify-around gap-3 sm:gap-6 pt-2">
+                      <span className="w-[40%] sm:w-[35%] text-center text-[10px] sm:text-[11px] md:text-[12px] font-sans font-bold text-[var(--color-heading)] tracking-wide uppercase">KSM-66</span>
+                      <span className="w-[40%] sm:w-[35%] text-center text-[10px] sm:text-[11px] md:text-[12px] font-sans font-bold text-red-500 tracking-wide uppercase">Whole Body</span>
+                    </div>
                   </div>
 
                 </div>

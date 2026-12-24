@@ -10,7 +10,7 @@ export const IngredientScience: React.FC = () => {
     <section id="ingredients" className="bg-[var(--color-navy)] text-white py-20 md:py-28 relative overflow-clip border-b border-[rgba(10, 25, 47,0.15)] z-10">
       
       {/* Background watermark - subtle white */}
-      <div className="absolute left-[-5%] top-[10%] text-white opacity-10 pointer-events-none select-none">
+      <div className="absolute left-4 top-[10%] text-white opacity-10 pointer-events-none select-none overflow-hidden">
         <span className="text-watermark">vedah vital</span>
       </div>
 
@@ -37,7 +37,7 @@ export const IngredientScience: React.FC = () => {
                 We source exclusively from certified organic KSM-66® Ashwagandha roots, avoiding foliage or leaf waste fillers that inflate bulk weights.
               </p>
               <p>
-                To ensure peak therapeutic potency, our root extract is standardized to exactly 5% active Withanolides, and synergized with 5mg of Black Pepper extract (95% Piperine) for up to 30% enhanced absorption.
+                To ensure peak therapeutic potency, our root extract is standardized to minimum 5% active Withanolides, and synergized with 5mg of Black Pepper extract (95% Piperine) for up to 30% enhanced absorption.
               </p>
             </div>
 
